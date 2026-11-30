@@ -45,6 +45,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.15rem;border-radius:8px;font-weight:600;text-decoration:none;font-size:1rem;border:1.5px solid var(--accent)}
 .btn.primary{background:var(--accent);color:var(--paper)}
 .btn.ghost{color:var(--accent);background:transparent}
+button.btn{font-family:inherit;cursor:pointer}
+.linkbtn{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .status{display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem;color:var(--muted);margin-bottom:1.2rem}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 
@@ -118,7 +120,8 @@ footer{color:var(--muted);font-size:.9rem;padding:1.5rem 0 2.5rem;border-top:1px
       <p class="role">Software Engineer, Node.js backend</p>
       <p class="intro">I build APIs, design databases and fix issues on live government websites used by thousands of people. For 1.5 years I’ve worked on systems for the Ministry of Defence, NHAI and the Ministry of Education.</p>
       <div class="actions">
-        <a class="btn primary" href="mailto:tanujpratap043@gmail.com">Email me</a>
+        <a class="btn primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tanujpratap043@gmail.com" target="_blank" rel="noopener">Email me</a>
+        <button type="button" class="btn ghost copy-email" data-email="tanujpratap043@gmail.com">Copy email</button>
         <a class="btn ghost" href="https://linkedin.com/in/tanuj-pratap" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn ghost" href="https://github.com/tanujpratap" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -233,12 +236,30 @@ footer{color:var(--muted);font-size:.9rem;padding:1.5rem 0 2.5rem;border-top:1px
     <h2 id="contact-title">Let’s talk</h2>
     <p class="lede" style="margin-bottom:0">I’m looking for a backend role where I can take on more responsibility. The quickest way to reach me is email.</p>
     <div class="contact-row">
-      <a href="mailto:tanujpratap043@gmail.com">tanujpratap043@gmail.com</a>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tanujpratap043@gmail.com" target="_blank" rel="noopener">tanujpratap043@gmail.com</a>
+      <button type="button" class="linkbtn copy-email" data-email="tanujpratap043@gmail.com">Copy email</button>
       <a href="https://linkedin.com/in/tanuj-pratap" target="_blank" rel="noopener">linkedin.com/in/tanuj-pratap</a>
       <a href="https://github.com/tanujpratap" target="_blank" rel="noopener">github.com/tanujpratap</a>
     </div>
   </section>
 </main>
 <footer><div class="wrap">Tanuj Pratap, Ghaziabad, Uttar Pradesh</div></footer>
+<script>
+document.querySelectorAll('.copy-email').forEach(function(b){
+  b.addEventListener('click', function(){
+    var email = b.getAttribute('data-email'), label = b.textContent;
+    function done(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = label; }, 1800); }
+    function fallback(){
+      var t = document.createElement('textarea'); t.value = email; t.setAttribute('readonly',''); t.style.position='absolute'; t.style.left='-9999px';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch(e) { b.textContent = email; }
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done, fallback);
+    } else { fallback(); }
+  });
+});
+</script>
 </body>
 </html>
